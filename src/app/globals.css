@@ -60,6 +60,26 @@ body {
   }
 }
 
+@keyframes eyebrowLineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes maskRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
 @keyframes editorialImageReveal {
   from {
     opacity: 0;
@@ -73,6 +93,15 @@ body {
 
 .animate-editorial-up {
   animation: editorialFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-line-draw {
+  transform-origin: left;
+  animation: eyebrowLineDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-mask-reveal {
+  animation: maskRevealUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-editorial-image {
@@ -97,6 +126,8 @@ body {
   }
 
   .animate-editorial-up,
+  .animate-line-draw,
+  .animate-mask-reveal,
   .animate-editorial-image {
     animation: none !important;
   }
