@@ -13,11 +13,15 @@ import {
 
 const EVENT_OPTIONS = [
   "Engagement",
-  "Wedding",
   "Reception",
-  "Pre-Wedding Session",
-  "Multi-Day Celebration",
-  "Intimate / Destination",
+  "Wedding",
+  "Haldi & Sangeet",
+  "Wedding Announcement",
+  "Pre Wedding Events",
+  "Couple Portrait Session",
+  "Baby Shower",
+  "Maternity/Family",
+  "Other",
 ] as const;
 
 const GUEST_COUNT_OPTIONS = [
@@ -84,6 +88,7 @@ interface EnquiryFormState {
   countryCode: string;
   phone: string;
   eventType: string;
+  customEventType: string;
   venue: string;
   dates: string;
   guestCount: string;
@@ -97,6 +102,7 @@ const INITIAL_FORM_STATE: EnquiryFormState = {
   countryCode: "+91",
   phone: "",
   eventType: "Wedding",
+  customEventType: "",
   venue: "",
   dates: "",
   guestCount: "100 – 250",
@@ -221,6 +227,12 @@ export function EnquiryForm() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      const firstInvalidId = nextErrors.coupleName
+        ? "couple-name"
+        : nextErrors.email
+          ? "email-address"
+          : "phone-number";
+      document.getElementById(firstInvalidId)?.focus();
       return;
     }
 
@@ -268,7 +280,11 @@ export function EnquiryForm() {
             <dt className="text-[10px] font-medium tracking-[0.22em] text-ink-muted uppercase">
               Event
             </dt>
-            <dd className="mt-1 text-ink">{form.eventType}</dd>
+            <dd className="mt-1 text-ink">
+              {form.eventType === "Other"
+                ? form.customEventType.trim() || "Other"
+                : form.eventType}
+            </dd>
           </div>
           <div>
             <dt className="text-[10px] font-medium tracking-[0.22em] text-ink-muted uppercase">
@@ -340,12 +356,16 @@ export function EnquiryForm() {
               required
               value={form.coupleName}
               onChange={(e) => updateField("coupleName", e.target.value)}
-              placeholder="E.g. Arun & Divya"
+              placeholder="E.g. Suriya & Jyothika"
               aria-invalid={Boolean(errors.coupleName)}
-              className={`${inputBaseClass} mt-2.5`}
+              className={`${inputBaseClass} mt-2.5 ${
+                errors.coupleName ? "border-red-500 focus:border-red-500" : ""
+              }`}
             />
             {errors.coupleName && (
-              <p className="mt-1.5 text-xs text-accent-dark">{errors.coupleName}</p>
+              <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+                {errors.coupleName}
+              </p>
             )}
           </div>
 
@@ -363,12 +383,16 @@ export function EnquiryForm() {
               required
               value={form.email}
               onChange={(e) => updateField("email", e.target.value)}
-              placeholder="E.g. arunkumar@gmail.com"
+              placeholder="E.g. suriyajyothika@gmail.com"
               aria-invalid={Boolean(errors.email)}
-              className={`${inputBaseClass} mt-2.5`}
+              className={`${inputBaseClass} mt-2.5 ${
+                errors.email ? "border-red-500 focus:border-red-500" : ""
+              }`}
             />
             {errors.email && (
-              <p className="mt-1.5 text-xs text-accent-dark">{errors.email}</p>
+              <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+                {errors.email}
+              </p>
             )}
           </div>
         </div>
@@ -410,13 +434,17 @@ export function EnquiryForm() {
                 required
                 value={form.phone}
                 onChange={(e) => updateField("phone", e.target.value)}
-                placeholder="99887 76655"
+                placeholder="98765 43210"
                 aria-invalid={Boolean(errors.phone)}
-                className={`${inputBaseClass}`}
+                className={`${inputBaseClass} ${
+                  errors.phone ? "border-red-500 focus:border-red-500" : ""
+                }`}
               />
             </div>
             {errors.phone && (
-              <p className="mt-1.5 text-xs text-accent-dark">{errors.phone}</p>
+              <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
+                {errors.phone}
+              </p>
             )}
           </div>
 
@@ -447,6 +475,23 @@ export function EnquiryForm() {
                 aria-hidden="true"
               />
             </div>
+
+            {form.eventType === "Other" && (
+              <div className="mt-3">
+                <input
+                  id="custom-event"
+                  name="customEventType"
+                  type="text"
+                  aria-label="Specify your event"
+                  value={form.customEventType}
+                  onChange={(e) =>
+                    updateField("customEventType", e.target.value)
+                  }
+                  placeholder="Write your event manually"
+                  className={inputBaseClass}
+                />
+              </div>
+            )}
           </div>
         </div>
 
@@ -465,7 +510,7 @@ export function EnquiryForm() {
               type="text"
               value={form.venue}
               onChange={(e) => updateField("venue", e.target.value)}
-              placeholder="Venue name or city"
+              placeholder="E.g. Hotel, Courtyard, or City"
               className={`${inputBaseClass} mt-2.5`}
             />
           </div>
@@ -485,7 +530,7 @@ export function EnquiryForm() {
                 type="text"
                 value={form.dates}
                 onChange={(e) => updateField("dates", e.target.value)}
-                placeholder="Type dates (e.g. 14 Dec 2026, 15 Dec 2026)"
+                placeholder="E.g. 14 Dec 2026, 15 Dec 2026"
                 className={`${inputBaseClass} pr-12`}
               />
 
@@ -638,6 +683,23 @@ export function EnquiryForm() {
                 aria-hidden="true"
               />
             </div>
+
+            {form.eventType === "Other" && (
+              <div className="mt-3">
+                <input
+                  id="custom-event"
+                  name="customEventType"
+                  type="text"
+                  aria-label="Specify your event"
+                  value={form.customEventType}
+                  onChange={(e) =>
+                    updateField("customEventType", e.target.value)
+                  }
+                  placeholder="Write your event manually"
+                  className={inputBaseClass}
+                />
+              </div>
+            )}
           </div>
 
           <div className="group">
@@ -667,6 +729,23 @@ export function EnquiryForm() {
                 aria-hidden="true"
               />
             </div>
+
+            {form.eventType === "Other" && (
+              <div className="mt-3">
+                <input
+                  id="custom-event"
+                  name="customEventType"
+                  type="text"
+                  aria-label="Specify your event"
+                  value={form.customEventType}
+                  onChange={(e) =>
+                    updateField("customEventType", e.target.value)
+                  }
+                  placeholder="Write your event manually"
+                  className={inputBaseClass}
+                />
+              </div>
+            )}
           </div>
         </div>
 
@@ -684,16 +763,26 @@ export function EnquiryForm() {
             rows={4}
             value={form.message}
             onChange={(e) => updateField("message", e.target.value)}
-            placeholder="Your message — share your vision, traditions, or schedule..."
+            placeholder="Tell us about your ceremony, events, or photography & film preferences..."
             className={`${inputBaseClass} mt-2.5 resize-y`}
           />
         </div>
 
         {/* Submit Action */}
         <div className="flex flex-col gap-4 border-t border-hairline pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
-            Required fields marked with <span className="text-accent">*</span>
-          </p>
+          <div>
+            <p className="text-[11px] tracking-[0.18em] text-ink-muted uppercase">
+              Required fields marked with <span className="text-accent">*</span>
+            </p>
+            {Object.values(errors).some(Boolean) && (
+              <p
+                role="alert"
+                className="mt-1.5 text-xs font-medium text-red-600"
+              >
+                Please fill in the required * fields above and submit.
+              </p>
+            )}
+          </div>
 
           <button
             type="submit"
