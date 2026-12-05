@@ -635,9 +635,10 @@ export function EnquiryForm() {
                   <button
                     type="button"
                     onClick={() => updateField("dates", "")}
-                    className="text-[10px] font-medium tracking-[0.2em] text-ink-muted uppercase transition-colors hover:text-ink"
+                    className="inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.2em] text-ink-muted uppercase transition-colors hover:text-ink"
                   >
-                    Clear
+                    <X className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Clear</span>
                   </button>
 
                   <button
@@ -645,8 +646,8 @@ export function EnquiryForm() {
                     onClick={() => setCalendarOpen(false)}
                     className="inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.2em] text-accent uppercase transition-colors hover:text-ink"
                   >
+                    <Check className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                     <span>Done</span>
-                    <X className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </div>
               </div>
