@@ -683,23 +683,6 @@ export function EnquiryForm() {
                 aria-hidden="true"
               />
             </div>
-
-            {form.eventType === "Other" && (
-              <div className="mt-3">
-                <input
-                  id="custom-event"
-                  name="customEventType"
-                  type="text"
-                  aria-label="Specify your event"
-                  value={form.customEventType}
-                  onChange={(e) =>
-                    updateField("customEventType", e.target.value)
-                  }
-                  placeholder="Write your event manually"
-                  className={inputBaseClass}
-                />
-              </div>
-            )}
           </div>
 
           <div className="group">
@@ -729,23 +712,6 @@ export function EnquiryForm() {
                 aria-hidden="true"
               />
             </div>
-
-            {form.eventType === "Other" && (
-              <div className="mt-3">
-                <input
-                  id="custom-event"
-                  name="customEventType"
-                  type="text"
-                  aria-label="Specify your event"
-                  value={form.customEventType}
-                  onChange={(e) =>
-                    updateField("customEventType", e.target.value)
-                  }
-                  placeholder="Write your event manually"
-                  className={inputBaseClass}
-                />
-              </div>
-            )}
           </div>
         </div>
 
