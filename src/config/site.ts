@@ -5,11 +5,13 @@ import type { SiteConfig } from "@/types";
  * All names, navigation anchors, and photography assets are placeholders
  * pending final client approval and original media delivery.
  */
+const studioLocations = "Salem · Chennai · Destination";
+
 export const siteConfig: SiteConfig = {
   studioName: "Durai Brothers",
   studioSublabel: "Wedding Films",
   tagline: "Editorial Wedding Photography & Cinema",
-  locations: "Salem · Chennai · Destination",
+  locations: studioLocations,
   navLinks: [
     { index: "01", label: "Portfolio", href: "/portfolio" },
     { index: "02", label: "About", href: "/about" },
@@ -137,7 +139,7 @@ export const siteConfig: SiteConfig = {
     description:
       "We take on a curated number of celebrations each season so every couple receives our complete creative focus. Share your dates and venue to check availability.",
     ctaLabel: "Inquire Now",
-    ctaHref: "/contact#inquire",
-    availabilityNote: "Chennai · Bengaluru · Destination Weddings Worldwide",
+    ctaHref: "/contact",
+    availabilityNote: `${studioLocations} Weddings Worldwide`,
   },
 };
