@@ -42,7 +42,7 @@ export default function ContactPage() {
               <dl className="mt-10 space-y-6 border-t border-hairline pt-8">
                 <div>
                   <dt className="text-[10px] font-medium tracking-[0.24em] text-ink-muted uppercase">
-                    Studio Locations
+                    Studio Location
                   </dt>
                   <dd className="mt-1.5 font-serif text-xl text-ink">
                     {siteConfig.locations}

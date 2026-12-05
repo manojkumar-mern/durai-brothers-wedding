@@ -5,7 +5,7 @@ import type { SiteConfig } from "@/types";
  * All names, navigation anchors, and photography assets are placeholders
  * pending final client approval and original media delivery.
  */
-const studioLocations = "Salem · Chennai · Destination";
+const studioLocations = "Salem";
 
 export const siteConfig: SiteConfig = {
   studioName: "Durai Brothers",
@@ -140,6 +140,6 @@ export const siteConfig: SiteConfig = {
       "We take on a curated number of celebrations each season so every couple receives our complete creative focus. Share your dates and venue to check availability.",
     ctaLabel: "Inquire Now",
     ctaHref: "/contact",
-    availabilityNote: `${studioLocations} Weddings Worldwide`,
+    availabilityNote: `${studioLocations} · Destination Weddings Worldwide`,
   },
 };
