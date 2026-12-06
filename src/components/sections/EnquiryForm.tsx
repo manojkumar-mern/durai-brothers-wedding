@@ -125,6 +125,8 @@ function parseDateTokens(value: string): string[] {
 export function EnquiryForm() {
   const [form, setForm] = useState<EnquiryFormState>(INITIAL_FORM_STATE);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof EnquiryFormState, string>>>({});
 
   // Calendar popover state (optional multi-date helper alongside manual typing)
@@ -211,7 +213,7 @@ export function EnquiryForm() {
   const firstWeekdayIndex =
     (new Date(viewDate.year, viewDate.month, 1).getDay() + 6) % 7;
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const nextErrors: Partial<Record<keyof EnquiryFormState, string>> = {};
@@ -237,13 +239,37 @@ export function EnquiryForm() {
     }
 
     setErrors({});
+    setSubmitError(null);
     setCalendarOpen(false);
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/enquire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !data.ok) {
+        setSubmitError(
+          data.error || "Unable to send your enquiry. Please try again."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Network error while submitting. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setForm(INITIAL_FORM_STATE);
     setErrors({});
+    setSubmitError(null);
     setSubmitted(false);
   };
 
@@ -749,13 +775,22 @@ export function EnquiryForm() {
                 Please fill in the required * fields above and submit.
               </p>
             )}
+            {submitError && (
+              <p
+                role="alert"
+                className="mt-1.5 text-xs font-medium text-red-600"
+              >
+                {submitError}
+              </p>
+            )}
           </div>
 
           <button
             type="submit"
-            className="group inline-flex items-center justify-center gap-3 border border-ink bg-ink px-9 py-4 text-[11px] font-medium tracking-[0.24em] text-canvas uppercase transition-colors duration-300 hover:border-accent hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-auto"
+            disabled={isSubmitting}
+            className="group inline-flex items-center justify-center gap-3 border border-ink bg-ink px-9 py-4 text-[11px] font-medium tracking-[0.24em] text-canvas uppercase transition-colors duration-300 hover:border-accent hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
-            <span>Submit Enquiry</span>
+            <span>{isSubmitting ? "Submitting..." : "Submit Enquiry"}</span>
             <ArrowUpRight
               className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               strokeWidth={1.75}
