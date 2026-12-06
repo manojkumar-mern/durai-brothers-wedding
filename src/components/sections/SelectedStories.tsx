@@ -1,9 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { FeaturedStory } from "@/types";
 import { siteConfig } from "@/config/site";
 
-export function SelectedStories() {
+interface SelectedStoriesProps {
+  stories?: FeaturedStory[];
+}
+
+export function SelectedStories({
+  stories = siteConfig.selectedStories.items,
+}: SelectedStoriesProps) {
   const { selectedStories } = siteConfig;
 
   return (
@@ -50,7 +57,7 @@ export function SelectedStories() {
 
         {/* 4:5 Portrait Grid */}
         <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
-          {selectedStories.items.map((story) => (
+          {stories.map((story) => (
             <article key={story.index}>
               <Link
                 href={story.href}

@@ -4,10 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import type { HeroContent } from "@/types";
 import { siteConfig } from "@/config/site";
 
-export function Hero() {
-  const { hero } = siteConfig;
+interface HeroProps {
+  hero?: HeroContent;
+}
+
+export function Hero({ hero = siteConfig.hero }: HeroProps) {
   const frames = hero.frames;
 
   const [slideIndex, setSlideIndex] = useState(0);

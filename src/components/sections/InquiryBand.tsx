@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { InquiryBandContent } from "@/types";
 import { siteConfig } from "@/config/site";
 
-export function InquiryBand() {
-  const { inquiryBand } = siteConfig;
+interface InquiryBandProps {
+  inquiryBand?: InquiryBandContent;
+}
+
+export function InquiryBand({
+  inquiryBand = siteConfig.inquiryBand,
+}: InquiryBandProps) {
 
   return (
     <section

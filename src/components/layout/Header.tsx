@@ -6,7 +6,17 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
-export function Header() {
+interface HeaderProps {
+  studioName?: string;
+  studioSublabel?: string;
+  locations?: string;
+}
+
+export function Header({
+  studioName = siteConfig.studioName,
+  studioSublabel = siteConfig.studioSublabel,
+  locations = siteConfig.locations,
+}: HeaderProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -55,17 +65,17 @@ export function Header() {
           <Link
             href="/"
             className="group inline-flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            aria-label={`${siteConfig.studioName} — Home`}
+            aria-label={`${studioName} — Home`}
           >
             <span className="font-serif text-xl font-medium tracking-[0.14em] text-ink uppercase transition-colors duration-300 group-hover:text-accent sm:text-[1.35rem]">
-              {siteConfig.studioName}
+              {studioName}
             </span>
             <span className="mt-0.5 flex items-center gap-2 text-[9px] font-medium tracking-[0.3em] text-ink-muted uppercase">
               <span
                 className="inline-block h-px w-3 bg-accent transition-all duration-300 group-hover:w-5"
                 aria-hidden="true"
               />
-              {siteConfig.studioSublabel}
+              {studioSublabel}
             </span>
           </Link>
 
@@ -180,7 +190,7 @@ export function Header() {
 
         <div className="border-t border-hairline pt-6">
           <p className="text-[11px] tracking-[0.22em] text-ink-muted uppercase">
-            {siteConfig.locations}
+            {locations}
           </p>
         </div>
       </div>

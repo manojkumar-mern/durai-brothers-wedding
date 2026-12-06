@@ -1,7 +1,13 @@
+import type { StudioIntroContent } from "@/types";
 import { siteConfig } from "@/config/site";
 
-export function StudioIntro() {
-  const { studioIntro } = siteConfig;
+interface StudioIntroProps {
+  studioIntro?: StudioIntroContent;
+}
+
+export function StudioIntro({
+  studioIntro = siteConfig.studioIntro,
+}: StudioIntroProps) {
 
   return (
     <section
